@@ -1,0 +1,188 @@
+﻿@model IEnumerable<SalarioPlus.Models.Empleado>
+
+@{
+    ViewData["Title"] = "Empleados";
+}
+
+<style>
+    /* ===== CONTENEDOR ===== */
+    .sp-card {
+        max-width: 1100px;
+        margin: 84px auto 0;
+        background: radial-gradient(circle at top left, rgba(56,189,248,0.20), rgba(15,23,42,0.96));
+        border-radius: 26px;
+        padding: 28px 30px 30px;
+        box-shadow: 0 30px 85px rgba(0,0,0,0.70);
+        border: 1px solid rgba(148,163,184,0.30);
+        backdrop-filter: blur(18px);
+        color: #e5e7eb;
+        position: relative;
+    }
+
+    .sp-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 14px;
+        flex-wrap: wrap;
+    }
+
+    .sp-badge {
+        display: inline-block;
+        font-size: .75rem;
+        text-transform: uppercase;
+        letter-spacing: .14em;
+        padding: 5px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(148,163,184,.38);
+        background: rgba(2,6,23,.42);
+        color: #7dd3fc;
+        font-weight: 900;
+    }
+
+    .sp-title {
+        margin: 10px 0 6px;
+        font-weight: 950;
+        font-size: 2rem;
+        color: #f8fafc;
+    }
+
+    .sp-subtitle {
+        color: #cbd5e1;
+        font-weight: 600;
+    }
+
+    .sp-btn-create {
+        border-radius: 999px;
+        padding: 10px 18px;
+        font-weight: 950;
+        border: 1px solid rgba(34,197,94,0.7);
+        background: linear-gradient(135deg,#22c55e,#16a34a);
+        color: #052e16 !important;
+        text-decoration: none;
+    }
+
+    /* ===== TABLA (BLANCA + TEXTO OSCURO FORZADO) ===== */
+    .sp-table-wrap {
+        margin-top: 20px;
+        background: #ffffff;
+        border-radius: 18px;
+        overflow: hidden;
+        border: 1px solid rgba(15,23,42,0.15);
+    }
+
+    table.sp-table {
+        width: 100%;
+        margin: 0;
+        background: #ffffff !important;
+        color: #0f172a !important;
+    }
+
+    .sp-table thead {
+        background: #0f172a;
+    }
+
+        .sp-table thead th {
+            color: #f8fafc !important;
+            font-weight: 900;
+            font-size: .8rem;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            padding: 14px 16px;
+            white-space: nowrap;
+        }
+
+    .sp-table tbody td {
+        padding: 14px 16px;
+        color: #0f172a !important;
+        font-weight: 800;
+        border-top: 1px solid rgba(15,23,42,0.08);
+        vertical-align: middle;
+    }
+
+    .sp-table tbody tr:hover {
+        background: #f8fafc;
+    }
+
+    .sp-pass {
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: #e5e7eb;
+        color: #334155;
+        font-weight: 900;
+        font-size: .85rem;
+    }
+
+    /* ===== ACCIONES ===== */
+    .sp-actions a {
+        text-decoration: none;
+        font-weight: 900;
+        padding: 7px 12px;
+        border-radius: 999px;
+        margin-left: 6px;
+        display: inline-block;
+    }
+
+    .sp-edit {
+        background: #e0f2fe;
+        color: #075985 !important;
+        border: 1px solid #38bdf8;
+    }
+
+    .sp-details {
+        background: #e5e7eb;
+        color: #1f2937 !important;
+        border: 1px solid #94a3b8;
+    }
+
+    .sp-delete {
+        background: #fee2e2;
+        color: #7f1d1d !important;
+        border: 1px solid #f87171;
+    }
+</style>
+
+<div class="sp-card">
+
+    <div class="sp-header">
+        <div>
+            <span class="sp-badge">Gestión</span>
+            <h2 class="sp-title">Empleados</h2>
+            <p class="sp-subtitle">Listado, edición y control de tus empleados.</p>
+        </div>
+
+        <a asp-action="Create" class="sp-btn-create">+ Crear empleado</a>
+    </div>
+
+    <div class="sp-table-wrap">
+        <table class="sp-table">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Documento</th>
+                    <th>Contraseña</th>
+                    <th>Tipo contrato</th>
+                    <th>Empresa</th>
+                    <th class="text-end">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Nombre</td>
+                        <td>@item.Documento</td>
+                        <td><span class="sp-pass">••••••••</span></td>
+                        <td>@item.TipoContrato</td>
+                        <td>@item.IdempresaNavigation?.Idempresa</td>
+                        <td class="text-end sp-actions">
+                            <a asp-action="Edit" asp-route-id="@item.Idempleado" class="sp-edit">Edit</a>
+                            <a asp-action="Details" asp-route-id="@item.Idempleado" class="sp-details">Details</a>
+                            <a asp-action="Delete" asp-route-id="@item.Idempleado" class="sp-delete">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

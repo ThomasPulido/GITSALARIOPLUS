@@ -1,0 +1,47 @@
+﻿@model IEnumerable<SalarioPlus.Models.DetalleDesprendible>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Monto)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IddesprendibleNavigation)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdhaberNavigation)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Monto)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IddesprendibleNavigation.Iddesprendible)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdhaberNavigation.Idhaber)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Iddetalle">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.Iddetalle">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.Iddetalle">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

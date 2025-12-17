@@ -1,0 +1,35 @@
+﻿@model SalarioPlus.ViewModels.AsignarHaberViewModel
+
+@{
+    ViewData["Title"] = "Asignar Haber";
+}
+
+<h2 class="text-white">Asignar Haber a @Model.NombreEmpleado</h2>
+
+<div class="card p-4 mt-4" style="background:rgba(255,255,255,0.92)">
+
+    <h4>Total Actual Pagado: <strong>$@Model.TotalActual</strong></h4>
+    <hr />
+
+    <form asp-action="Asignar" method="post">
+
+        <input type="hidden" asp-for="IdEmpleado" />
+
+        <div class="form-group mb-3">
+            <label class="fw-bold">Haber</label>
+            <select asp-for="IdHaber" class="form-control" asp-items="Model.Haberes"></select>
+        </div>
+
+        <div class="form-group mb-3">
+            <label class="fw-bold">Monto del Haber</label>
+            <input asp-for="MontoHaber" type="number" class="form-control" />
+        </div>
+
+        <button type="submit" class="btn btn-success">Asignar Haber</button>
+        <a asp-action="Details" asp-controller="Empleados" asp-route-id="@Model.IdEmpleado" class="btn btn-secondary ms-2">
+            Volver
+        </a>
+
+    </form>
+
+</div>

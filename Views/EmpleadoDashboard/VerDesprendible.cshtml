@@ -1,0 +1,91 @@
+﻿@model SalarioPlus.ViewModels.DesprendibleEmpleadoViewModel
+@{
+    ViewData["Title"] = "Desprendible";
+}
+
+<div class="container" style="margin-top:80px; color:#e5e7eb;">
+    <div class="mx-auto"
+         style="
+            max-width: 980px;
+            background: radial-gradient(circle at top left, rgba(56,189,248,0.20), rgba(15,23,42,0.97));
+            border-radius: 22px;
+            padding: 26px 30px 32px;
+            box-shadow: 0 26px 60px rgba(0,0,0,0.65);
+            border: 1px solid rgba(148,163,184,0.35);
+            backdrop-filter: blur(16px);
+         ">
+
+        <div class="d-flex justify-content-between align-items-start mb-3">
+            <div>
+                <span style="
+                    display:inline-block;
+                    font-size:.75rem;
+                    text-transform:uppercase;
+                    letter-spacing:.14em;
+                    padding:4px 12px;
+                    border-radius:999px;
+                    border:1px solid rgba(148,163,184,.35);
+                    background:rgba(15,23,42,.75);
+                    color:#38bdf8;">
+                    Desprendible de pago
+                </span>
+
+                <h2 style="font-weight:800; margin:8px 0 4px; font-size:1.8rem;">
+                    @Model.NombreEmpleado
+                </h2>
+
+                <p style="margin:0; color:#9ca3af; font-size:.95rem;">
+                    Empresa: <strong>@Model.NombreEmpresa</strong> ·
+                    Contrato: @Model.TipoContrato<br />
+                    Periodo: <strong>@Model.Periodo</strong> ·
+                    Enviado el: <strong>@Model.FechaEnvio.ToString("dd/MM/yyyy HH:mm")</strong>
+                </p>
+            </div>
+        </div>
+
+        <hr style="border-color:rgba(148,163,184,0.35); margin:18px 0 20px;" />
+
+        <div style="margin-bottom:14px;">
+            <span style="font-size:.9rem; color:#9ca3af;">Resumen</span>
+            <div class="d-flex gap-3 mt-1" style="flex-wrap:wrap;">
+                <div style="padding:10px 14px; border-radius:12px; background:rgba(15,23,42,0.9); border:1px solid rgba(148,163,184,0.35);">
+                    <div style="font-size:.8rem; color:#9ca3af;">Salario base</div>
+                    <div style="font-weight:700;">@Model.SalarioBase.ToString("C0")</div>
+                </div>
+                <div style="padding:10px 14px; border-radius:12px; background:rgba(15,23,42,0.9); border:1px solid rgba(34,197,94,0.6);">
+                    <div style="font-size:.8rem; color:#9ca3af;">Salario total</div>
+                    <div style="font-weight:700; color:#bbf7d0;">@Model.SalarioTotal.ToString("C0")</div>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top:12px; border-radius:16px; overflow:hidden; border:1px solid rgba(30,64,175,0.45);">
+            <table class="table align-middle mb-0"
+                   style="background:rgba(15,23,42,0.96); color:#e5e7eb;">
+                <thead style="background:linear-gradient(90deg,#0f172a,#020617);">
+                    <tr style="border-color:rgba(31,41,55,0.9);">
+                        <th>Haber</th>
+                        <th class="text-end">Monto</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var h in Model.Detalles)
+                    {
+                        <tr style="border-color:rgba(31,41,55,0.85);">
+                            <td>@h.NombreHaber</td>
+                            <td class="text-end">@h.Monto.ToString("C0")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="mt-3 d-flex justify-content-between">
+            <a asp-action="Inicio" class="btn btn-secondary">
+                Volver al panel
+            </a>
+
+            <!-- Aquí luego pondremos "Descargar PDF" -->
+        </div>
+    </div>
+</div>

@@ -1,0 +1,532 @@
+﻿/* ============================================================
+   AJUSTES BASE
+============================================================ */
+
+html {
+    font-size: 14px;
+    height: 100%;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+:root {
+    --sp-bg-dark: #020617;
+    --sp-blue-main: #1d4ed8;
+    --sp-blue-light: #38bdf8;
+    --sp-green-main: #22c55e;
+    --sp-text-main: #e5e7eb;
+    --sp-text-muted: #9ca3af;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--sp-bg-dark); /* 🔥 fondo oscuro global */
+    color: var(--sp-text-main);
+}
+
+/* MAIN ocupa todo entre header y footer */
+main {
+    flex: 1;
+}
+
+/* Que el contenido siempre quede por encima de cualquier overlay */
+header,
+main,
+footer,
+.container,
+.navbar {
+    position: relative;
+    z-index: 1;
+}
+
+/* Wrapper general del body (lo usas en el layout) */
+.sp-body-wrapper {
+    min-height: calc(100vh - 60px);
+    background: radial-gradient(circle at top, #020617 0%, #020617 55%, #000000 100%);
+}
+
+/* ============================================================
+   NAVBAR GLASS
+============================================================ */
+
+.sp-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    padding: 18px 0;
+    background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.sp-logo {
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    font-size: 1.35rem;
+    color: #ffffff !important;
+}
+
+.sp-nav-link {
+    color: var(--sp-text-muted) !important;
+    margin-left: 1rem;
+    font-weight: 500;
+    transition: color .2s ease, transform .2s ease;
+}
+
+    .sp-nav-link:hover {
+        color: var(--sp-blue-light) !important;
+        transform: translateY(-1px);
+    }
+
+/* Botón CTA azul (ya lo usabas) */
+.sp-nav-cta {
+    border-radius: 999px;
+    padding: 0.45rem 1.1rem !important;
+    border: 1px solid rgba(148, 163, 184, .4);
+    background: radial-gradient(circle at top left, rgba(56, 189, 248, .35), transparent);
+    color: var(--sp-text-main);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+    .sp-nav-cta:hover {
+        color: var(--sp-text-main);
+        transform: translateY(-1px);
+    }
+
+/* 🔙 Botón "Atrás" al lado del logo, estilo SalarioPlus */
+.sp-nav-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: 1.5rem;
+    padding: 0.40rem 1.25rem;
+    border-radius: 999px;
+    border: 1px solid rgba(56, 189, 248, 0.65);
+    background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.20), rgba(15, 23, 42, 0.98));
+    color: var(--sp-blue-light) !important;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 16px 32px rgba(15, 23, 42, 0.85);
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
+}
+
+    .sp-nav-back:hover {
+        background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.32), rgba(15, 23, 42, 1));
+        border-color: rgba(56, 189, 248, 0.9);
+        transform: translateY(-1px);
+        box-shadow: 0 22px 45px rgba(15, 23, 42, 0.95);
+        text-decoration: none;
+    }
+
+
+/* 🔴 Botón "Cerrar sesión" en la barra */
+.sp-nav-logout {
+    margin-left: 1rem;
+    border-radius: 999px;
+    padding: 0.45rem 1.3rem;
+    border: 1px solid rgba(248, 113, 113, 0.7);
+    background: radial-gradient(circle at top left, rgba(248, 113, 113, 0.3), rgba(127, 29, 29, 0.9));
+    color: #fee2e2 !important;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+    box-shadow: 0 12px 30px rgba(248, 113, 113, 0.25);
+}
+
+    .sp-nav-logout:hover {
+        background: radial-gradient(circle at top left, rgba(248, 113, 113, 0.5), rgba(127, 29, 29, 1));
+        transform: translateY(-1px);
+        box-shadow: 0 18px 40px rgba(248, 113, 113, 0.35);
+    }
+
+/* ============================================================
+   HOME HERO
+============================================================ */
+
+body.home-hero {
+    /* reservado por si quieres cosas solo del home */
+}
+
+.sp-hero {
+    position: relative;
+    padding: 80px 0 140px;
+    overflow: hidden;
+    background: radial-gradient(circle at top, #0f172a 0%, #020617 55%, #000000 100%);
+}
+
+.sp-hero-gradient {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.95;
+    background: radial-gradient(circle at 10% 0%, rgba(56, 189, 248, 0.40), transparent 60%), radial-gradient(circle at 100% 10%, rgba(129, 140, 248, 0.45), transparent 60%), radial-gradient(circle at 0% 100%, rgba(45, 212, 191, 0.30), transparent 55%), radial-gradient(circle at 60% 120%, rgba(15, 23, 42, 1), rgba(2, 6, 23, 1));
+}
+
+.sp-hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.sp-hero-label {
+    padding: .25rem .9rem;
+    border-radius: 999px;
+    font-size: .8rem;
+    color: var(--sp-blue-light);
+    border: 1px solid rgba(148, 163, 184, .35);
+    background: rgba(15, 23, 42, .7);
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    margin-bottom: 1rem;
+}
+
+.sp-hero-title {
+    font-weight: 800;
+    font-size: clamp(2.5rem, 4vw, 3.2rem);
+}
+
+    .sp-hero-title span {
+        background: linear-gradient(90deg, #38bdf8, #22c55e);
+        -webkit-background-clip: text;
+        color: transparent;
+    }
+
+.sp-hero-subtitle {
+    max-width: 640px;
+    margin: 0 auto 2rem;
+    color: var(--sp-text-muted);
+}
+
+.sp-hero-footnote {
+    margin-top: 1.5rem;
+    font-size: 0.85rem;
+    color: var(--sp-text-muted);
+}
+
+/* Botones del hero */
+
+.sp-hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.sp-btn {
+    border-radius: 999px;
+    padding: .8rem 1.7rem;
+    font-weight: 600;
+    border: none;
+    font-size: .98rem;
+    cursor: pointer;
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, .65);
+}
+
+.sp-btn-primary {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: #020617;
+}
+
+    .sp-btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 22px 50px rgba(34, 197, 94, 0.55);
+    }
+
+.sp-btn-secondary {
+    background: linear-gradient(135deg, var(--sp-blue-light), #0ea5e9);
+    color: #020617;
+}
+
+    .sp-btn-secondary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 22px 50px rgba(56, 189, 248, 0.6);
+    }
+
+.sp-btn-outline {
+    background: transparent;
+    color: var(--sp-text-main);
+    border: 1px solid rgba(148, 163, 184, .6);
+    box-shadow: none;
+}
+
+    .sp-btn-outline:hover {
+        background: rgba(15, 23, 42, .9);
+        transform: translateY(-1px);
+    }
+
+/* ============================================================
+   GALERÍA TIPO LEONARDO (HOME)
+============================================================ */
+
+.sp-hero-gallery {
+    position: relative;
+    margin-top: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 40px;
+}
+
+.sp-hero-main-card {
+    position: relative;
+    max-width: 820px;
+    width: min(80vw, 820px);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 28px 80px rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.25), rgba(15, 23, 42, 0.95));
+}
+
+    .sp-hero-main-card img {
+        width: 100%;
+        height: auto;
+        display: block;
+        object-fit: cover;
+    }
+
+.sp-hero-side {
+    position: absolute;
+    width: 220px;
+    max-width: 32vw;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.4);
+    background: rgba(15, 23, 42, 0.95);
+}
+
+    .sp-hero-side img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+.sp-hero-side-left {
+    left: -40px;
+    top: 55%;
+    transform: translateY(-50%) rotate(-10deg);
+}
+
+.sp-hero-side-right {
+    right: -40px;
+    top: 45%;
+    transform: translateY(-50%) rotate(10deg);
+}
+
+@media (max-width: 992px) {
+    .sp-hero-side {
+        display: none;
+    }
+
+    .sp-hero-main-card {
+        width: min(92vw, 720px);
+    }
+
+    .sp-hero {
+        padding-bottom: 90px;
+    }
+}
+
+/* ============================================================
+   FOOTER
+============================================================ */
+
+footer {
+    background: #020617;
+    color: var(--sp-text-muted);
+    border-top: 1px solid rgba(148, 163, 184, .1);
+    text-align: center;
+    padding: .7rem 0;
+    font-size: 0.9rem;
+}
+
+    footer a {
+        color: var(--sp-blue-light);
+        text-decoration: none;
+        font-weight: 500;
+        transition: color .2s ease;
+    }
+
+        footer a:hover {
+            color: var(--sp-green-main);
+        }
+
+/* ============================================================
+   LOGIN EMPRESA (solo estética)
+============================================================ */
+
+/* BodyClass para páginas de login (pon ViewData["BodyClass"]="login-page") */
+body.login-page {
+    background: radial-gradient(circle at top, #020617 0%, #020617 55%, #000000 100%);
+}
+
+/* Contenedor principal del login */
+.empresa-login-wrapper {
+    max-width: 650px;
+    margin: 80px auto 0;
+    padding: 40px 50px;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(14px);
+    border-radius: 22px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+/* Título del login */
+.empresa-login-title {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 30px;
+    color: #e5e7eb;
+}
+
+/* Etiquetas */
+.empresa-login-wrapper label {
+    font-size: .95rem;
+    color: #cbd5e1;
+    font-weight: 500;
+    margin-top: 12px;
+    display: block;
+}
+
+/* Inputs */
+.empresa-login-wrapper .form-control {
+    width: 100%;
+    padding: 14px 16px;
+    background: #e2e8f0;
+    border: none;
+    border-radius: 10px;
+    outline: none;
+    font-size: 1rem;
+    margin-top: 4px;
+    margin-bottom: 16px;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.12);
+}
+
+    .empresa-login-wrapper .form-control:focus {
+        outline: 2px solid var(--sp-blue-light);
+    }
+
+/* Botón */
+.empresa-login-wrapper .btn-login-primary {
+    width: 100%;
+    padding: 14px 16px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    color: white;
+    background: linear-gradient(135deg, #22c55e, #15803d);
+    box-shadow: 0 16px 30px rgba(22, 197, 94, 0.25);
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+
+    .empresa-login-wrapper .btn-login-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 20px 40px rgba(22, 197, 94, 0.35);
+    }
+
+/* Footer pequeño dentro del login (opcional) */
+.empresa-login-wrapper .login-footnote {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--sp-text-muted);
+}
+
+/* ============================================================
+   PANEL INTERNO / DASHBOARD (después de iniciar sesión)
+============================================================ */
+
+.nav-dashboard {
+    margin-top: 40px;
+    margin-bottom: 40px;
+}
+
+.nav-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--sp-text-main);
+    margin-bottom: 8px;
+}
+
+.nav-subtitle {
+    color: var(--sp-text-muted);
+    max-width: 640px;
+    margin-bottom: 24px;
+}
+
+/* Grid responsivo de tarjetas */
+.nav-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+}
+
+/* Tarjeta base */
+.nav-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    text-decoration: none;
+    color: var(--sp-text-main);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
+}
+
+    .nav-card h3 {
+        font-size: 1.05rem;
+        margin: 0 0 4px;
+    }
+
+    .nav-card p {
+        margin: 0;
+        font-size: 0.85rem;
+        color: var(--sp-text-muted);
+    }
+
+/* Tarjeta destacada (Inicio del panel) */
+.nav-card-primary {
+    background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.25), rgba(15, 23, 42, 0.98));
+    border-color: rgba(56, 189, 248, 0.5);
+}
+
+/* Pill de acción a la derecha */
+.nav-pill {
+    font-size: 0.8rem;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.16);
+    border: 1px solid rgba(56, 189, 248, 0.5);
+    color: var(--sp-blue-light);
+    font-weight: 600;
+}
+
+/* Hover tarjetas */
+.nav-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.55);
+    border-color: rgba(56, 189, 248, 0.45);
+    background: rgba(15, 23, 42, 0.96);
+}

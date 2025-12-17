@@ -1,0 +1,25 @@
+﻿@{
+    ViewData["Title"] = "Recuperar contraseña";
+}
+
+<div class="container" style="margin-top:80px; color:#e5e7eb; max-width:520px;">
+    <h2 style="font-weight:800;">Recuperar contraseña</h2>
+    <p style="color:#9ca3af;">Escribe tu correo y te enviaremos un enlace.</p>
+
+    @if (ViewBag.Ok != null)
+    {
+        <div class="alert alert-success">@ViewBag.Ok</div>
+    }
+
+    <form method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="form-group mb-3">
+            <label class="form-label">Correo</label>
+            <input name="correo" class="form-control" type="email" required />
+        </div>
+
+        <button class="btn btn-primary">Enviar enlace</button>
+        <a class="btn btn-secondary ms-2" asp-controller="EmpleadoLogin" asp-action="Index">Volver</a>
+    </form>
+</div>

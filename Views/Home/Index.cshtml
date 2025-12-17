@@ -1,0 +1,63 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+    ViewData["BodyClass"] = "home-hero";
+}
+
+<section class="sp-hero">
+    <div class="sp-hero-gradient"></div>
+
+    <div class="container sp-hero-content">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+
+                <span class="sp-hero-label">Gestión moderna y segura</span>
+
+                <h1 class="sp-hero-title">
+                    Bienvenido a <span>SalarioPlus</span>
+                </h1>
+
+                <p class="sp-hero-subtitle">
+                    La mejor forma de gestionar tu salario y beneficios.
+                </p>
+
+                <div class="sp-hero-buttons">
+                    <!-- ✅ mismas rutas que tenías -->
+                    <a href="/Empresas/Create"
+                       class="sp-btn sp-btn-primary">
+                        Crear cuenta de empresa
+                    </a>
+
+                    <a href="/Empleadoes/Index"
+                       class="sp-btn sp-btn-secondary">
+                        Ingresar como empresa
+                    </a>
+
+                    <a asp-controller="EmpleadoLogin" asp-action="Index"
+                       class="sp-btn sp-btn-outline">
+                        Ingresar como empleado
+                    </a>
+                </div>
+
+                <p class="sp-hero-footnote">
+                    Rápido • Seguro • Diseñado para empresas colombianas
+                </p>
+
+            </div>
+        </div>
+
+        <!-- 🖼 Galería tipo Leonardo.ai -->
+        <div class="sp-hero-gallery">
+            <div class="sp-hero-main-card">
+                <img src="~/images/fondo.jpg" asp-append-version="true" alt="Panel SalarioPlus" />
+            </div>
+
+            <div class="sp-hero-side sp-hero-side-left">
+                <img src="~/images/fondo.jpg" asp-append-version="true" alt="Detalle SalarioPlus 1" />
+            </div>
+
+            <div class="sp-hero-side sp-hero-side-right">
+                <img src="~/images/fondo.jpg" asp-append-version="true" alt="Detalle SalarioPlus 2" />
+            </div>
+        </div>
+    </div>
+</section>

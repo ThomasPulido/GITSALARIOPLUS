@@ -1,0 +1,238 @@
+﻿@model SalarioPlus.ViewModels.EmpleadoDashboardViewModel
+@{
+    ViewData["Title"] = "Panel de empleado";
+}
+
+<div class="container" style="margin-top:84px; color:#e5e7eb;">
+    <div class="mx-auto"
+         style="
+            max-width: 1040px;
+            background: radial-gradient(circle at top left, rgba(56,189,248,0.25), rgba(15,23,42,0.96));
+            border-radius: 26px;
+            padding: 28px 30px 30px;
+            box-shadow: 0 30px 85px rgba(0,0,0,0.70);
+            border: 1px solid rgba(148,163,184,0.30);
+            backdrop-filter: blur(18px);
+            position: relative;
+            overflow: hidden;
+         ">
+
+        <!-- glow sutil -->
+        <div style="
+            position:absolute; inset:-120px -120px auto auto;
+            width:320px; height:320px; border-radius:999px;
+            background: radial-gradient(circle, rgba(56,189,248,0.20), transparent 62%);
+            filter: blur(8px);
+            pointer-events:none;
+        "></div>
+
+        <!-- TOP BAR -->
+        <div class="d-flex justify-content-between align-items-center mb-3" style="gap:12px; position:relative; z-index:1;">
+            <div class="d-flex align-items-center" style="gap:10px; flex-wrap:wrap;">
+                <span style="
+                    display:inline-flex; align-items:center; gap:8px;
+                    font-size:.75rem;
+                    text-transform:uppercase;
+                    letter-spacing:.14em;
+                    padding:5px 12px;
+                    border-radius:999px;
+                    border:1px solid rgba(148,163,184,.40);
+                    background:rgba(2,6,23,.40);
+                    color:#7dd3fc;
+                    font-weight:800;">
+                    Panel de empleado
+                </span>
+
+                <a asp-controller="EmpleadoCuenta" asp-action="Index"
+                   class="btn"
+                   style="
+                        border-radius:999px;
+                        padding:7px 14px;
+                        font-size:.85rem;
+                        border:1px solid rgba(56,189,248,0.65);
+                        background:radial-gradient(circle at top left, rgba(56,189,248,0.22), rgba(2,6,23,0.55));
+                        color:#f0f9ff;
+                        font-weight:800;
+                        box-shadow:0 14px 34px rgba(0,0,0,0.35);
+                   ">
+                    Mi cuenta
+                </a>
+            </div>
+
+            <a asp-controller="EmpleadoDashboard" asp-action="Logout"
+               class="btn"
+               style="
+                    border-radius:999px;
+                    padding:8px 18px;
+                    border:1px solid rgba(248,113,113,0.85);
+                    background:radial-gradient(circle at top left, rgba(248,113,113,0.30), rgba(127,29,29,0.95));
+                    color:#fff1f2;
+                    font-weight:900;
+                    box-shadow:0 16px 40px rgba(248,113,113,0.28);
+               ">
+                Cerrar sesión
+            </a>
+        </div>
+
+        <!-- HEADER -->
+        <div style="position:relative; z-index:1;">
+            <h2 style="font-weight:900; margin:6px 0 6px; font-size:2.05rem; letter-spacing:-.02em; color:#f8fafc;">
+                Hola, @Model.NombreEmpleado 👋
+            </h2>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:6px;">
+                <span style="
+                    display:inline-flex; align-items:center;
+                    padding:6px 10px;
+                    border-radius:999px;
+                    font-size:.85rem;
+                    border:1px solid rgba(148,163,184,0.28);
+                    background: rgba(2,6,23,0.40);
+                    color:#e2e8f0;
+                    font-weight:700;">
+                    Empresa: <strong style="margin-left:6px; color:#ffffff;">@Model.NombreEmpresa</strong>
+                </span>
+
+                <span style="
+                    display:inline-flex; align-items:center;
+                    padding:6px 10px;
+                    border-radius:999px;
+                    font-size:.85rem;
+                    border:1px solid rgba(148,163,184,0.28);
+                    background: rgba(2,6,23,0.40);
+                    color:#e2e8f0;
+                    font-weight:700;">
+                    Contrato: <strong style="margin-left:6px; color:#ffffff;">@Model.TipoContrato</strong>
+                </span>
+            </div>
+
+            <p style="margin:0; color:#cbd5e1; font-size:.92rem; font-weight:500;">
+                Aquí puedes ver tus desprendibles y acceder a tu cuenta.
+            </p>
+        </div>
+
+        <div style="height:1px; background:rgba(148,163,184,0.22); margin:18px 0 18px;"></div>
+
+        <!-- SECTION: DESPRENDIBLES -->
+        <div class="d-flex justify-content-between align-items-center" style="gap:12px; flex-wrap:wrap; position:relative; z-index:1;">
+            <div>
+                <h4 style="margin:0; font-weight:900; font-size:1.18rem; color:#f8fafc;">Tus desprendibles</h4>
+                <p style="margin:6px 0 0; color:#cbd5e1; font-size:.90rem; font-weight:500;">
+                    Revisa el historial y entra al detalle cuando lo necesites.
+                </p>
+            </div>
+
+            <a asp-controller="Desprendibles"
+               asp-action="MisDesprendibles"
+               asp-route-idEmpleado="@Model.IdEmpleado"
+               class="btn"
+               style="
+                    border-radius:999px;
+                    padding:8px 18px;
+                    font-size:.90rem;
+                    border:1px solid rgba(56,189,248,0.75);
+                    background:radial-gradient(circle at top left,rgba(56,189,248,0.26),rgba(2,6,23,0.55));
+                    color:#f0f9ff;
+                    font-weight:900;
+                    box-shadow:0 16px 36px rgba(0,0,0,0.38);
+               ">
+                Ver desprendibles
+            </a>
+        </div>
+
+        @if (Model.Desprendibles == null || !Model.Desprendibles.Any())
+        {
+            <div style="
+                                margin-top:16px;
+                                padding:16px 16px;
+                                border-radius:18px;
+                                border:1px solid rgba(148,163,184,0.22);
+                                background:rgba(2,6,23,0.32);
+                                color:#e2e8f0;
+                                position:relative;
+                                z-index:1;
+                                font-weight:600;">
+                Aún no tienes desprendibles generados.
+            </div>
+        }
+        else
+        {
+            <div style="
+                                margin-top:16px;
+                                border-radius:18px;
+                                overflow:hidden;
+                                border:1px solid rgba(148,163,184,0.22);
+                                background:#ffffff;
+                                position:relative;
+                                z-index:1;
+                                box-shadow: 0 18px 55px rgba(0,0,0,0.45);
+                            ">
+                <table class="table align-middle mb-0" style="margin:0; background:#ffffff;">
+                    <thead style="background:#f8fafc;">
+                        <tr style="border-color:rgba(15,23,42,0.08);">
+                            <th scope="col" style="padding:14px 16px; color:#334155; font-weight:900; font-size:.75rem; letter-spacing:.10em; text-transform:uppercase;">
+                                Periodo
+                            </th>
+                            <th scope="col" style="padding:14px 16px; color:#334155; font-weight:900; font-size:.75rem; letter-spacing:.10em; text-transform:uppercase;">
+                                Salario base
+                            </th>
+                            <th scope="col" style="padding:14px 16px; color:#334155; font-weight:900; font-size:.75rem; letter-spacing:.10em; text-transform:uppercase;">
+                                Salario total
+                            </th>
+                            <th scope="col" class="text-end" style="padding:14px 16px; color:#334155; font-weight:900; font-size:.75rem; letter-spacing:.10em; text-transform:uppercase; width:170px;">
+                                Acción
+                            </th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var d in Model.Desprendibles)
+                        {
+                            <tr style="border-color:rgba(15,23,42,0.06); background:#ffffff;">
+                                <td style="padding:14px 16px; color:#020617; font-weight:900;">
+                                    @d.Periodo
+                                </td>
+
+                                <td style="padding:14px 16px; color:#334155; font-weight:700;">
+                                    @d.SalarioBase.ToString("C0")
+                                </td>
+
+                                <td style="padding:14px 16px;">
+                                    <span style="
+                                                            display:inline-flex;
+                                                            padding:6px 12px;
+                                                            border-radius:999px;
+                                                            background:#dcfce7;
+                                                            color:#166534;
+                                                            font-weight:950;
+                                                            border:1px solid #86efac;">
+                                        @d.SalarioTotal.ToString("C0")
+                                    </span>
+                                </td>
+
+                                <td class="text-end" style="padding:14px 16px;">
+                                    <!-- ✅ ESTE ES EL FIX: manda ?id=xx si tu ruta no soporta /Details/xx -->
+                                    <a asp-controller="Desprendibles"
+                                       asp-action="Details"
+                                       asp-route-id="@d.IdDesprendible"
+                                       class="btn btn-sm"
+                                       style="
+                                                            border-radius:999px;
+                                                            padding:7px 14px;
+                                                            border:none;
+                                                            background:linear-gradient(135deg,#38bdf8,#0ea5e9);
+                                                            color:#020617;
+                                                            font-weight:950;
+                                                            box-shadow:0 10px 26px rgba(56,189,248,0.25);
+                                                       ">
+                                        Ver detalle
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

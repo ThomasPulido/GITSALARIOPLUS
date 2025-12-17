@@ -1,0 +1,153 @@
+﻿@using SalarioPlus.Models
+@using SalarioPlus.ViewModels
+@model SalarioPlus.ViewModels.EmpleadoHaberesEdicionVM
+
+@{
+    var titulo = (string?)ViewData["Titulo"] ?? "";
+    var color = (string?)ViewData["Color"] ?? "green";
+
+    // ✅ default seguro
+    var tipoFiltro = (TipoConcepto)(ViewData["TipoFiltro"] ?? TipoConcepto.PagoEmpleado);
+
+    var items = Model.Haberes.Where(h => h.Tipo == tipoFiltro).ToList();
+
+    string headerBg =
+        color == "green" ? "rgba(34,197,94,0.18)" :
+        color == "blue" ? "rgba(56,189,248,0.18)" :
+        color == "red" ? "rgba(248,113,113,0.18)" :
+                         "rgba(168,85,247,0.18)"; // purple
+
+    string border =
+        color == "green" ? "rgba(34,197,94,0.35)" :
+        color == "blue" ? "rgba(56,189,248,0.35)" :
+        color == "red" ? "rgba(248,113,113,0.35)" :
+                         "rgba(168,85,247,0.35)";
+
+    string chip =
+        color == "green" ? "#22c55e" :
+        color == "blue" ? "#38bdf8" :
+        color == "red" ? "#f87171" :
+                         "#a855f7"; // purple
+}
+
+<div style="margin-bottom:18px; border-radius:16px; overflow:hidden; border:1px solid @border;">
+    <div style="padding:12px 14px; background:@headerBg; border-bottom:1px solid @border;">
+        <strong style="color:#e5e7eb;">@titulo</strong>
+        <span style="margin-left:10px; font-size:.78rem; padding:2px 10px; border-radius:999px;
+                     border:1px solid @border; color:@chip; background:rgba(15,23,42,0.65);">
+            @items.Count ítems
+        </span>
+    </div>
+
+    <table class="table align-middle mb-0" style="background:rgba(15,23,42,0.94); color:#e5e7eb;">
+        <thead style="background:rgba(2,6,23,0.9);">
+            <tr style="border-color:rgba(31,41,55,0.9);">
+                <th style="width:110px;">Asignado</th>
+                <th>Concepto</th>
+                <th style="width:180px;">Monto</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @if (items.Count == 0)
+            {
+                <tr>
+                    <td colspan="3" style="color:#9ca3af; padding:14px;">
+                        No hay elementos en esta categoría.
+                    </td>
+                </tr>
+            }
+            else
+            {
+                for (int i = 0; i < items.Count; i++)
+                {
+                    var idx = GetIndex(items[i]);
+                    var isAsignado = Model.Haberes[idx].Asignado;
+
+                    // ✅ esto evita el RZ1031 (NO meter C# dentro del atributo del input)
+                    var disabledAttr = isAsignado ? "" : "disabled";
+
+                    <tr style="border-color:rgba(31,41,55,0.85);">
+                        <td>
+                            <input asp-for="Haberes[@idx].Asignado"
+                                   type="checkbox"
+                                   class="form-check-input sp-asignado"
+                                   data-target="monto-@idx" />
+
+                            <input asp-for="Haberes[@idx].IdHaber" type="hidden" />
+                            <input asp-for="Haberes[@idx].Tipo" type="hidden" />
+                            <input asp-for="Haberes[@idx].NombreHaber" type="hidden" />
+                        </td>
+
+                        <td style="font-weight:800;">@items[i].NombreHaber</td>
+
+                        <td>
+                            <input asp-for="Haberes[@idx].Monto"
+                                   id="monto-@idx"
+                                   class="form-control sp-monto"
+                                   type="number"
+                                   min="0"
+                                   step="0.01"
+                                   inputmode="decimal"
+                                   @@disabledAttr
+                                   style="background:#020617; color:#e5e7eb; border-radius:10px;
+                                          border:1px solid rgba(148,163,184,0.45);" />
+
+                            <span asp-validation-for="Haberes[@idx].Monto" class="text-danger"></span>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>
+
+<script>
+    // Bloquea "-" y "e/E" (evita notación científica y negativos)
+    document.addEventListener("keydown", function (e) {
+        const el = e.target;
+        if (!el.classList.contains("sp-monto")) return;
+
+        const k = e.key;
+        if (k === "-" || k === "e" || k === "E") e.preventDefault();
+    });
+
+    // Si pegan un negativo, lo corrige a 0
+    document.addEventListener("input", function (e) {
+        const el = e.target;
+        if (!el.classList.contains("sp-monto")) return;
+        if (el.disabled) return;
+
+        const v = parseFloat(el.value);
+        if (!isNaN(v) && v < 0) el.value = 0;
+    });
+
+    // Habilita/Deshabilita monto según checkbox
+    document.addEventListener("change", function (e) {
+        const cb = e.target;
+        if (!cb.classList.contains("sp-asignado")) return;
+
+        const targetId = cb.getAttribute("data-target");
+        const monto = document.getElementById(targetId);
+        if (!monto) return;
+
+        if (cb.checked) {
+            monto.disabled = false;
+            if (monto.value === "" || monto.value === null) monto.value = 0;
+
+            const v = parseFloat(monto.value);
+            if (!isNaN(v) && v < 0) monto.value = 0;
+        } else {
+            monto.value = 0;
+            monto.disabled = true;
+        }
+    });
+</script>
+
+@functions {
+    int GetIndex(HaberAsignadoViewModel item)
+    {
+        // ✅ busca la posición real en Model.Haberes
+        return Model.Haberes.FindIndex(x => x.IdHaber == item.IdHaber);
+    }
+}

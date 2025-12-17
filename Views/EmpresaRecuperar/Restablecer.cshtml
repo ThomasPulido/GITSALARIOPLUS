@@ -1,0 +1,24 @@
+﻿@{
+    ViewData["Title"] = "Restablecer contraseña (Empresa)";
+    var token = (string)ViewBag.Token;
+}
+
+<h2>Restablecer contraseña (Empresa)</h2>
+
+@if (ViewBag.Error != null)
+{
+    <div style="color:red">@ViewBag.Error</div>
+}
+
+<form method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="token" value="@token" />
+
+    <label>Nueva contraseña</label>
+    <input name="nueva" type="password" required />
+
+    <label>Confirmar</label>
+    <input name="confirmar" type="password" required />
+
+    <button type="submit">Guardar</button>
+</form>

@@ -1,0 +1,502 @@
+﻿@using SalarioPlus.Models
+@using SalarioPlus.ViewModels
+@model DesprendibleEmpleadoViewModel
+@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor
+
+@{
+    ViewData["Title"] = "Detalle del desprendible";
+
+    var pagosEmpleado = Model.Detalles.Where(x => x.Tipo == TipoConcepto.PagoEmpleado).ToList();
+    var deduccionesEmpleado = Model.Detalles.Where(x => x.Tipo == TipoConcepto.DeduccionEmpleado).ToList();
+    var aportesEmpresa = Model.Detalles.Where(x => x.Tipo == TipoConcepto.AporteEmpresa).ToList();
+    var beneficiosNoMonetarios = Model.Detalles.Where(x => x.Tipo == TipoConcepto.BeneficioNoMonetario).ToList();
+
+    decimal totalPagos = pagosEmpleado.Sum(x => x.Monto);
+    decimal totalDeducciones = deduccionesEmpleado.Sum(x => x.Monto);
+    decimal netoAPagar = Model.SalarioBase + totalPagos - totalDeducciones;
+
+    var session = HttpContextAccessor.HttpContext?.Session;
+    var idEmpresaSesion = session?.GetInt32("IdEmpresa");
+    var idEmpleadoSesion = session?.GetInt32("IdEmpleado");
+
+    bool empresaLogueada = idEmpresaSesion != null;
+    bool empleadoLogueado = !empresaLogueada && idEmpleadoSesion != null;
+}
+
+<style>
+    :root {
+        --sp-text: #e5e7eb;
+        --sp-muted: rgba(203,213,225,.84);
+        --sp-border: rgba(148,163,184,.16);
+        --sp-row-1: rgba(255,255,255,.035);
+        --sp-row-2: rgba(255,255,255,.020);
+    }
+
+    .sp-wrap { margin-top: 80px; padding: 0 14px; }
+
+    .sp-shell {
+        max-width: 1020px;
+        margin: 0 auto;
+        position: relative;
+        border-radius: 28px;
+        padding: 26px;
+        color: var(--sp-text);
+        border: 1px solid rgba(148,163,184,.20);
+        background: radial-gradient(900px 420px at 12% 0%, rgba(56,189,248,.16), transparent 55%),
+                    radial-gradient(900px 420px at 92% 0%, rgba(34,197,94,.10), transparent 55%),
+                    radial-gradient(900px 520px at 50% 110%, rgba(99,102,241,.10), transparent 55%),
+                    linear-gradient(180deg, rgba(2,6,23,.78), rgba(2,6,23,.94));
+        box-shadow: 0 35px 120px rgba(0,0,0,.78);
+        backdrop-filter: blur(12px);
+        overflow: hidden;
+        font-family: 'Montserrat',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    }
+
+    .sp-shell:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(650px 160px at 50% 0%, rgba(14,165,233,.14), transparent 70%),
+                    linear-gradient(180deg, rgba(255,255,255,.05), transparent 45%);
+        opacity: .85;
+        mix-blend-mode: screen;
+    }
+
+    .sp-inner { position: relative; }
+
+    .sp-hero {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 18px 18px 16px;
+        border-radius: 22px;
+        border: 1px solid var(--sp-border);
+        background: rgba(2,6,23,.38);
+        box-shadow: 0 18px 55px rgba(0,0,0,.28);
+        overflow: hidden;
+        position: relative;
+    }
+
+    .sp-hero:after {
+        content: "";
+        position: absolute;
+        inset: -2px;
+        background: radial-gradient(420px 180px at 20% 0%, rgba(56,189,248,.18), transparent 60%),
+                    radial-gradient(420px 180px at 80% 0%, rgba(34,197,94,.12), transparent 60%);
+        opacity: .75;
+        pointer-events: none;
+        filter: blur(2px);
+    }
+
+    .sp-hero > * { position: relative; }
+
+    .sp-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: rgba(2,6,23,.55);
+        border: 1px solid rgba(148,163,184,.20);
+        color: rgba(226,232,240,.92);
+        font-weight: 950;
+        text-transform: uppercase;
+        letter-spacing: .45px;
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+    .sp-title {
+        font-weight: 950;
+        letter-spacing: -.8px;
+        margin: 10px 0 8px;
+        font-size: clamp(26px,3vw,40px);
+        line-height: 1.05;
+    }
+
+    .sp-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 10px;
+        align-items: center;
+    }
+
+    .sp-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(148,163,184,.18);
+        background: rgba(2,6,23,.35);
+        color: rgba(226,232,240,.92);
+        font-weight: 800;
+        font-size: 12px;
+    }
+
+    .sp-chip span {
+        color: rgba(203,213,225,.78);
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: .35px;
+        font-size: 10px;
+    }
+
+    .sp-btnPdf {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        font-weight: 950;
+        text-decoration: none;
+        color: #020617;
+        background: linear-gradient(135deg, rgba(56,189,248,.92), rgba(34,197,94,.82));
+        border: 1px solid rgba(56,189,248,.55);
+        box-shadow: 0 18px 45px rgba(56,189,248,.12);
+        transition: transform .12s ease, filter .12s ease;
+        white-space: nowrap;
+    }
+
+    .sp-btnPdf:hover {
+        transform: translateY(-1px);
+        filter: brightness(1.03);
+        color: #020617;
+        text-decoration: none;
+    }
+
+    .sp-hr {
+        border: 0;
+        height: 1px;
+        margin: 18px 0;
+        background: linear-gradient(90deg,transparent,rgba(148,163,184,.20),transparent);
+    }
+
+    .sp-kpi {
+        border-radius: 18px;
+        border: 1px solid rgba(148,163,184,.14);
+        background: rgba(2,6,23,.34);
+        padding: 14px;
+        box-shadow: 0 18px 45px rgba(0,0,0,.26);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .sp-kpi:before {
+        content: "";
+        position: absolute;
+        inset: -2px;
+        pointer-events: none;
+        background: radial-gradient(260px 120px at 20% 0%, rgba(56,189,248,.14), transparent 60%),
+                    radial-gradient(260px 120px at 80% 0%, rgba(34,197,94,.10), transparent 60%);
+        opacity: .85;
+        filter: blur(2px);
+    }
+
+    .sp-kpi > div { position: relative; }
+
+    .sp-kpi .label {
+        margin: 0;
+        font-size: 12px;
+        font-weight: 950;
+        text-transform: uppercase;
+        letter-spacing: .45px;
+        color: rgba(203,213,225,.82);
+    }
+
+    .sp-kpi .value {
+        margin: 8px 0 0;
+        font-weight: 950;
+        font-size: 20px;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .sp-green .value { color: #86efac; }
+    .sp-red .value { color: #fecaca; }
+
+    .sp-neto {
+        background: linear-gradient(90deg, rgba(34,197,94,.88), rgba(14,165,233,.88));
+        border: 0;
+    }
+
+    .sp-neto .label { color: rgba(2,6,23,.70); }
+    .sp-neto .value { color: #020617; }
+
+    .sp-card {
+        margin-top: 14px;
+        border-radius: 20px;
+        border: 1px solid rgba(148,163,184,.14);
+        background: rgba(2,6,23,.28);
+        box-shadow: 0 18px 50px rgba(0,0,0,.20);
+        overflow: hidden;
+    }
+
+    .sp-cardHead {
+        padding: 14px 16px;
+        border-bottom: 1px solid rgba(148,163,184,.10);
+        background: linear-gradient(90deg, rgba(56,189,248,.10), rgba(34,197,94,.05), transparent);
+    }
+
+    .sp-cardTitle {
+        margin: 0;
+        font-weight: 950;
+        letter-spacing: -.2px;
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: rgba(241,245,249,.95);
+    }
+
+    .sp-cardDesc {
+        margin: 6px 0 0;
+        color: var(--sp-muted);
+        font-weight: 650;
+        font-size: 13px;
+        line-height: 1.45;
+    }
+
+    .sp-tableWrap { overflow: hidden; }
+    .sp-tableWrap .table { margin: 0; background: transparent !important; }
+    .sp-tableWrap thead { background: rgba(255,255,255,.92) !important; }
+    .sp-tableWrap thead th { color: #0f172a !important; }
+
+    .sp-tableWrap tbody tr { background: var(--sp-row-1) !important; }
+    .sp-tableWrap tbody tr:nth-child(even) { background: var(--sp-row-2) !important; }
+
+    .sp-tableWrap tbody td {
+        padding: 12px 14px !important;
+        border-bottom: 1px solid rgba(148,163,184,.10) !important;
+        font-weight: 820 !important;
+        background: transparent !important;
+        color: rgba(226,232,240,.92) !important;
+    }
+
+    .sp-empty {
+        padding: 14px !important;
+        color: rgba(203,213,225,.82) !important;
+        font-weight: 850 !important;
+        background: transparent !important;
+    }
+
+    .sp-btnBack {
+        border-radius: 999px;
+        padding: 10px 16px;
+        font-weight: 950;
+        border: 1px solid rgba(148,163,184,.22);
+        background: rgba(2,6,23,.35);
+        color: #e2e8f0;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        transition: transform .12s ease, background .12s ease, border .12s ease;
+    }
+
+    .sp-btnBack:hover {
+        transform: translateY(-1px);
+        background: rgba(2,6,23,.55);
+        border-color: rgba(56,189,248,.40);
+        color: #fff;
+        text-decoration: none;
+    }
+</style>
+
+<div class="container sp-wrap">
+    <div class="mx-auto sp-shell">
+        <div class="sp-inner">
+
+            <!-- HERO -->
+            <div class="sp-hero">
+                <div>
+                    <div class="sp-badge">✅ Desprendible • Gestión moderna y segura</div>
+                    <h2 class="sp-title">@Model.Periodo</h2>
+
+                    <div class="sp-chips">
+                        <div class="sp-chip"><span>Empleado</span> @Model.NombreEmpleado</div>
+                        <div class="sp-chip"><span>Empresa</span> @Model.NombreEmpresa</div>
+                        <div class="sp-chip"><span>Fecha</span> @Model.FechaEnvio.ToString("dd/MM/yyyy HH:mm")</div>
+
+                        <a asp-controller="Desprendibles"
+                           asp-action="Pdf"
+                           asp-route-id="@Model.IdDesprendible"
+                           class="sp-btnPdf">
+                            ⬇ Descargar PDF
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="sp-hr" />
+
+            <!-- KPIs -->
+            <div class="row g-3 mb-2">
+                <div class="col">
+                    <div class="sp-kpi sp-green">
+                        <div>
+                            <p class="label">Pagos al empleado</p>
+                            <p class="value">$@totalPagos.ToString("N0")</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="sp-kpi sp-red">
+                        <div>
+                            <p class="label">Deducciones</p>
+                            <p class="value">-$@totalDeducciones.ToString("N0")</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="sp-kpi sp-neto">
+                        <div>
+                            <p class="label">Neto a pagar</p>
+                            <p class="value">$@netoAPagar.ToString("N0")</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1) PAGOS -->
+            <div class="sp-card">
+                <div class="sp-cardHead">
+                    <h4 class="sp-cardTitle">💰 Pagos al empleado</h4>
+                    <p class="sp-cardDesc">Dinero que se transfiere directamente al empleado.</p>
+                </div>
+                <div class="sp-tableWrap">
+                    <table class="table mb-0">
+                        <thead><tr><th>Concepto</th><th class="text-end">Monto</th></tr></thead>
+                        <tbody>
+                            @if (pagosEmpleado.Count == 0)
+                            {
+                                <tr><td colspan="2" class="sp-empty">No hay elementos.</td></tr>
+                            }
+                            else
+                            {
+                                foreach (var item in pagosEmpleado)
+                                {
+                                    <tr>
+                                        <td style="font-weight:900;">@item.NombreHaber</td>
+                                        <td class="text-end" style="font-weight:900;">$@item.Monto.ToString("N0")</td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 2) DEDUCCIONES -->
+            <div class="sp-card">
+                <div class="sp-cardHead">
+                    <h4 class="sp-cardTitle">📉 Deducciones al empleado</h4>
+                    <p class="sp-cardDesc">Descuentos aplicados al salario.</p>
+                </div>
+                <div class="sp-tableWrap">
+                    <table class="table mb-0">
+                        <thead><tr><th>Concepto</th><th class="text-end">Monto</th></tr></thead>
+                        <tbody>
+                            @if (deduccionesEmpleado.Count == 0)
+                            {
+                                <tr><td colspan="2" class="sp-empty">No hay elementos.</td></tr>
+                            }
+                            else
+                            {
+                                foreach (var item in deduccionesEmpleado)
+                                {
+                                    <tr>
+                                        <td style="font-weight:900;">@item.NombreHaber</td>
+                                        <td class="text-end" style="font-weight:900;">-$@item.Monto.ToString("N0")</td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 3) APORTES -->
+            <div class="sp-card">
+                <div class="sp-cardHead">
+                    <h4 class="sp-cardTitle">🏢 Aportes pagados por la empresa</h4>
+                    <p class="sp-cardDesc">No se pagan al empleado (solo informativos).</p>
+                </div>
+                <div class="sp-tableWrap">
+                    <table class="table mb-0">
+                        <thead><tr><th>Concepto</th><th class="text-end">Monto</th></tr></thead>
+                        <tbody>
+                            @if (aportesEmpresa.Count == 0)
+                            {
+                                <tr><td colspan="2" class="sp-empty">No hay elementos.</td></tr>
+                            }
+                            else
+                            {
+                                foreach (var item in aportesEmpresa)
+                                {
+                                    <tr>
+                                        <td style="font-weight:900;">@item.NombreHaber</td>
+                                        <td class="text-end" style="font-weight:900;">$@item.Monto.ToString("N0")</td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 4) BENEFICIOS -->
+            <div class="sp-card">
+                <div class="sp-cardHead">
+                    <h4 class="sp-cardTitle">🎁 Beneficios no monetarios</h4>
+                    <p class="sp-cardDesc">Beneficios o información sin pago en dinero.</p>
+                </div>
+                <div class="sp-tableWrap">
+                    <table class="table mb-0">
+                        <thead><tr><th>Concepto</th><th class="text-end">Monto</th></tr></thead>
+                        <tbody>
+                            @if (beneficiosNoMonetarios.Count == 0)
+                            {
+                                <tr><td colspan="2" class="sp-empty">No hay elementos.</td></tr>
+                            }
+                            else
+                            {
+                                foreach (var item in beneficiosNoMonetarios)
+                                {
+                                    <tr>
+                                        <td style="font-weight:900;">@item.NombreHaber</td>
+                                        <td class="text-end" style="font-weight:900;">$@item.Monto.ToString("N0")</td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- VOLVER -->
+            <div class="text-end mt-4">
+                @if (empresaLogueada)
+                {
+                    <a asp-controller="Desprendibles" asp-action="Index" class="btn sp-btnBack">← Volver</a>
+                }
+                else if (empleadoLogueado)
+                {
+                    <a asp-controller="Desprendibles"
+                       asp-action="MisDesprendibles"
+                       asp-route-idEmpleado="@idEmpleadoSesion"
+                       class="btn sp-btnBack">← Volver</a>
+                }
+                else
+                {
+                    <a asp-controller="Desprendibles" asp-action="Index" class="btn sp-btnBack">← Volver</a>
+                }
+            </div>
+
+        </div>
+    </div>
+</div>

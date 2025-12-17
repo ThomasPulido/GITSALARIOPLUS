@@ -1,0 +1,21 @@
+﻿@{
+    ViewData["Title"] = "Recuperar contraseña (Empresa)";
+}
+
+<h2>Recuperar contraseña (Empresa)</h2>
+
+@if (ViewBag.Ok != null)
+{
+    <div style="color:green">@ViewBag.Ok</div>
+}
+@if (ViewBag.Error != null)
+{
+    <div style="color:red">@ViewBag.Error</div>
+}
+
+<form method="post">
+    @Html.AntiForgeryToken()
+    <label>Correo</label>
+    <input name="correo" type="email" required />
+    <button type="submit">Enviar enlace</button>
+</form>

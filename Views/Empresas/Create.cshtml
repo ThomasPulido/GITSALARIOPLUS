@@ -1,0 +1,62 @@
+﻿@model SalarioPlus.Models.Empresa
+
+@{
+    ViewData["Title"] = "Crear empresa";
+    ViewData["BodyClass"] = "login-page";
+}
+
+<div class="empresa-login-wrapper">
+
+    <h1 class="empresa-login-title">Crear empresa</h1>
+
+    <p class="login-footnote" style="margin-bottom: 25px;">
+        Registra tu empresa en <strong>SalarioPlus</strong>
+    </p>
+
+    <form asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <label asp-for="Nombre">Nombre de la empresa</label>
+        <input asp-for="Nombre"
+               class="form-control"
+               placeholder="Ingresa el nombre de la empresa" />
+        <span asp-validation-for="Nombre" class="text-danger"></span>
+
+        <label asp-for="Nit">NIT</label>
+        <input asp-for="Nit"
+               class="form-control"
+               placeholder="Ingresa el NIT" />
+        <span asp-validation-for="Nit" class="text-danger"></span>
+
+        <label asp-for="Correo">Correo electrónico</label>
+        <input asp-for="Correo"
+               type="email"
+               class="form-control"
+               placeholder="empresa@correo.com" />
+        <span asp-validation-for="Correo" class="text-danger"></span>
+
+        <label asp-for="ContrasenaEmpresaTexto">Contraseña</label>
+        <input asp-for="ContrasenaEmpresaTexto"
+               type="password"
+               class="form-control"
+               placeholder="Crea una contraseña segura" />
+        <span asp-validation-for="ContrasenaEmpresaTexto" class="text-danger"></span>
+
+        <button type="submit" class="btn-login-primary">
+            Crear empresa
+        </button>
+
+        <div class="login-footnote">
+            <a asp-controller="Home" asp-action="Index">
+                Volver al inicio
+            </a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

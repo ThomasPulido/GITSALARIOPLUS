@@ -1,0 +1,434 @@
+﻿@model SalarioPlus.Models.Empresa
+
+<style>
+    /* ===== SOLO ESTÉTICA (NO FUNCIONES) ===== */
+    .sp-wrap {
+        margin-top: 80px;
+        padding: 0 14px;
+        color: #e5e7eb;
+        font-family: 'Montserrat', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+
+    .sp-box {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 24px;
+        border-radius: 26px;
+        border: 1px solid rgba(148,163,184,.22);
+        background: radial-gradient(900px 420px at 12% 0%, rgba(56,189,248,.16), transparent 55%), radial-gradient(900px 420px at 92% 0%, rgba(34,197,94,.10), transparent 55%), radial-gradient(900px 520px at 50% 110%, rgba(99,102,241,.10), transparent 55%), linear-gradient(180deg, rgba(2,6,23,.78), rgba(2,6,23,.95));
+        box-shadow: 0 40px 120px rgba(0,0,0,.80);
+        backdrop-filter: blur(16px);
+        overflow: hidden;
+        position: relative;
+    }
+
+        .sp-box:before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(650px 160px at 50% 0%, rgba(14,165,233,.14), transparent 70%), linear-gradient(180deg, rgba(255,255,255,.06), transparent 45%);
+            opacity: .9;
+            mix-blend-mode: screen;
+        }
+
+    .sp-inner {
+        position: relative;
+    }
+
+    /* Header */
+    .sp-hero {
+        border-radius: 22px;
+        border: 1px solid rgba(148,163,184,.14);
+        background: rgba(2,6,23,.42);
+        padding: 18px 18px 16px;
+        box-shadow: 0 18px 55px rgba(0,0,0,.25);
+        position: relative;
+        overflow: hidden;
+    }
+
+        .sp-hero:after {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            pointer-events: none;
+            background: radial-gradient(420px 180px at 20% 0%, rgba(56,189,248,.18), transparent 60%), radial-gradient(420px 180px at 80% 0%, rgba(34,197,94,.10), transparent 60%);
+            opacity: .8;
+            filter: blur(2px);
+        }
+
+        .sp-hero > * {
+            position: relative;
+        }
+
+    .sp-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(148,163,184,.20);
+        background: rgba(2,6,23,.55);
+        color: rgba(226,232,240,.92);
+        font-weight: 950;
+        text-transform: uppercase;
+        letter-spacing: .45px;
+        font-size: 11px;
+    }
+
+    .sp-title {
+        margin: 10px 0 6px;
+        font-weight: 950;
+        letter-spacing: -.7px;
+        font-size: clamp(22px, 2.4vw, 32px);
+        line-height: 1.1;
+    }
+
+    .sp-sub {
+        margin: 0;
+        color: rgba(203,213,225,.80);
+        font-weight: 650;
+        font-size: 13px;
+        line-height: 1.45;
+    }
+
+    .sp-divider {
+        border: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(148,163,184,.22), transparent);
+        margin: 18px 0;
+    }
+
+    /* Alerts (solo look) */
+    .sp-alert {
+        border-radius: 18px;
+        padding: 12px 14px;
+        margin-bottom: 12px;
+        border: 1px solid rgba(148,163,184,.16);
+        background: rgba(2,6,23,.42);
+        box-shadow: 0 14px 32px rgba(0,0,0,.22);
+        font-weight: 750;
+    }
+
+    .sp-alert-danger {
+        border-color: rgba(239,68,68,.32);
+        background: radial-gradient(circle at top left, rgba(239,68,68,.14), rgba(2,6,23,.55));
+    }
+
+    .sp-alert-success {
+        border-color: rgba(34,197,94,.28);
+        background: radial-gradient(circle at top left, rgba(34,197,94,.12), rgba(2,6,23,.55));
+    }
+
+    /* Cards */
+    .sp-card {
+        border-radius: 22px;
+        border: 1px solid rgba(148,163,184,.14);
+        background: rgba(2,6,23,.38);
+        box-shadow: 0 18px 55px rgba(0,0,0,.22);
+        overflow: hidden;
+        margin-bottom: 14px;
+    }
+
+    .sp-cardHead {
+        padding: 14px 16px;
+        border-bottom: 1px solid rgba(148,163,184,.10);
+        background: linear-gradient(90deg, rgba(56,189,248,.10), rgba(34,197,94,.06), transparent);
+    }
+
+        .sp-cardHead h5 {
+            margin: 0;
+            font-weight: 950;
+            letter-spacing: -.25px;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+    .sp-cardBody {
+        padding: 14px 16px 16px;
+    }
+
+    /* Labels + inputs */
+    .sp-label {
+        display: block;
+        margin: 0 0 6px;
+        color: rgba(203,213,225,.86);
+        font-weight: 900;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: .35px;
+    }
+
+    .sp-input {
+        background: rgba(2,6,23,.62) !important;
+        border: 1px solid rgba(148,163,184,.20) !important;
+        color: rgba(226,232,240,.96) !important;
+        border-radius: 14px !important;
+        padding: 10px 12px !important;
+        font-weight: 780;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+    }
+
+        .sp-input::placeholder {
+            color: rgba(203,213,225,.55);
+        }
+
+        .sp-input:focus {
+            border-color: rgba(56,189,248,.55) !important;
+            box-shadow: 0 0 0 3px rgba(56,189,248,.12) !important;
+        }
+
+    /* Buttons premium (solo look) */
+    .sp-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 12px;
+    }
+
+    .sp-btn {
+        border-radius: 999px !important;
+        padding: 10px 16px !important;
+        font-weight: 950 !important;
+        border: 1px solid rgba(148,163,184,.22) !important;
+        background: rgba(2,6,23,.42) !important;
+        color: rgba(226,232,240,.96) !important;
+        box-shadow: 0 14px 30px rgba(0,0,0,.25);
+        position: relative;
+        overflow: hidden;
+        transition: transform .12s ease, filter .12s ease, border-color .12s ease;
+    }
+
+        .sp-btn:before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(90deg, rgba(255,255,255,.12), transparent 30%, transparent 70%, rgba(255,255,255,.08));
+            opacity: .6;
+        }
+
+        .sp-btn:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.03);
+            border-color: rgba(56,189,248,.55) !important;
+        }
+
+    /* Botón Guardar (mantiene btn-primary, solo mejora look) */
+    .sp-btn-primary {
+        border: 0 !important;
+        background: linear-gradient(90deg, rgba(34,197,94,.92), rgba(14,165,233,.92)) !important;
+        color: rgba(2,6,23,.95) !important;
+    }
+
+    /* Warning (Actualizar correo) */
+    .sp-btn-warning {
+        border-color: rgba(251,191,36,.55) !important;
+        background: radial-gradient(circle at top left, rgba(251,191,36,.16), rgba(2,6,23,.55)) !important;
+        color: rgba(254,243,199,.98) !important;
+    }
+
+        .sp-btn-warning:hover {
+            border-color: rgba(251,191,36,.85) !important;
+        }
+
+    /* Info (Actualizar contraseña) */
+    .sp-btn-info {
+        border-color: rgba(56,189,248,.60) !important;
+        background: radial-gradient(circle at top left, rgba(56,189,248,.18), rgba(2,6,23,.55)) !important;
+        color: rgba(224,242,254,.98) !important;
+    }
+
+        .sp-btn-info:hover {
+            border-color: rgba(56,189,248,.90) !important;
+        }
+
+    /* Danger (Eliminar) */
+    .sp-danger {
+        border-color: rgba(239,68,68,.28) !important;
+        background: radial-gradient(900px 260px at 20% 0%, rgba(239,68,68,.14), transparent 55%), rgba(2,6,23,.40);
+    }
+
+        .sp-danger .sp-cardHead {
+            background: linear-gradient(90deg, rgba(239,68,68,.16), rgba(2,6,23,.45), transparent);
+        }
+
+    .sp-dangerNote {
+        margin: 8px 0 0;
+        color: rgba(254,202,202,.92);
+        font-weight: 700;
+        font-size: 12.5px;
+    }
+
+    .sp-btn-danger {
+        border-color: rgba(239,68,68,.62) !important;
+        background: radial-gradient(circle at top left, rgba(239,68,68,.18), rgba(2,6,23,.62)) !important;
+        color: rgba(254,226,226,.98) !important;
+    }
+
+        .sp-btn-danger:hover {
+            border-color: rgba(239,68,68,.92) !important;
+        }
+
+</style>
+
+<div class="container sp-wrap">
+    <div class="sp-box">
+        <div class="sp-inner">
+
+            @if (TempData["Error"] != null)
+            {
+                <div class="sp-alert sp-alert-danger">@TempData["Error"]</div>
+            }
+            @if (TempData["Ok"] != null)
+            {
+                <div class="sp-alert sp-alert-success">@TempData["Ok"]</div>
+            }
+
+            <div class="sp-hero">
+                <div class="sp-badge">⚙️ Configuración</div>
+                <h2 class="sp-title">Configuración de la empresa</h2>
+                <p class="sp-sub">Administra los datos y seguridad de tu cuenta.</p>
+            </div>
+
+            <hr class="sp-divider" />
+
+            <!-- ===== DATOS EMPRESA (MISMO FORM / MISMA FUNCIÓN) ===== -->
+            <div class="sp-card">
+                <div class="sp-cardHead">
+                    <h5>🏢 Datos de la empresa</h5>
+                </div>
+
+                <div class="sp-cardBody">
+                    <form asp-action="EditarDatos" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <div class="mb-2">
+                            <label class="sp-label">Nombre</label>
+                            <input name="nombre" class="form-control sp-input" value="@Model.Nombre" required />
+                        </div>
+
+                        <div class="mb-2">
+                            <label class="sp-label">NIT</label>
+                            <input name="nit" class="form-control sp-input" value="@Model.Nit" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="sp-label">Contraseña actual (confirmación)</label>
+                            <input type="password" name="contrasenaActual" class="form-control sp-input" required />
+                        </div>
+
+                        <div class="sp-actions">
+                            <button class="btn sp-btn sp-btn-primary" type="submit">Guardar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <hr class="sp-divider" />
+
+            <!-- ===== CAMBIAR CORREO (MISMO FORM / MISMA FUNCIÓN) ===== -->
+            <div class="sp-card">
+                <div class="sp-cardHead">
+                    <h5>📩 Cambiar correo</h5>
+                </div>
+
+                <div class="sp-cardBody">
+                    <form asp-action="CambiarCorreo" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <div class="mb-2">
+                            <label class="sp-label">Nuevo correo</label>
+                            <input name="correoNuevo" class="form-control sp-input" placeholder="Nuevo correo" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="sp-label">Contraseña actual</label>
+                            <input type="password" name="contrasenaActual" class="form-control sp-input" placeholder="Contraseña actual" required />
+                        </div>
+
+                        <div class="sp-actions">
+                            <button class="btn sp-btn sp-btn-warning" type="submit">Actualizar correo</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <hr class="sp-divider" />
+
+            <!-- ===== CAMBIAR CONTRASEÑA (MISMO FORM / MISMA FUNCIÓN) ===== -->
+            <div class="sp-card">
+                <div class="sp-cardHead">
+                    <h5>🛡️ Cambiar contraseña</h5>
+                </div>
+
+                <div class="sp-cardBody">
+                    <form asp-action="CambiarContrasena" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <div class="mb-2">
+                            <label class="sp-label">Contraseña actual</label>
+                            <input type="password" name="actual" class="form-control sp-input" placeholder="Contraseña actual" required />
+                        </div>
+
+                        <div class="mb-2">
+                            <label class="sp-label">Nueva contraseña</label>
+                            <input type="password" name="nueva" class="form-control sp-input" placeholder="Nueva contraseña" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="sp-label">Confirmar nueva contraseña</label>
+                            <input type="password" name="confirmar" class="form-control sp-input" placeholder="Confirmar nueva contraseña" required />
+                        </div>
+
+                        <div class="sp-actions">
+                            <button class="btn sp-btn sp-btn-info" type="submit">Actualizar contraseña</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <hr class="sp-divider" />
+
+            <!-- ===== ELIMINAR CUENTA (MISMO FORM / MISMA FUNCIÓN) ===== -->
+            <div class="sp-card sp-danger">
+                <div class="sp-cardHead">
+                    <h5 class="text-danger" style="margin:0;">🧨 Eliminar cuenta</h5>
+                </div>
+
+                <div class="sp-cardBody">
+                    <p class="sp-dangerNote">Esta acción borra la empresa y sus datos.</p>
+
+                    <form asp-action="EliminarCuenta" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <div class="mb-2">
+                            <label class="sp-label">Contraseña actual</label>
+                            <input type="password" name="contrasenaActual" class="form-control sp-input" placeholder="Contraseña actual" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="sp-label">Confirmación</label>
+                            <input name="confirmacion" class="form-control sp-input" placeholder="Escribe ELIMINAR para confirmar" required />
+                        </div>
+
+                        <div class="sp-actions">
+                            <button class="btn sp-btn sp-btn-danger" type="submit">Eliminar definitivamente</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <hr class="sp-divider" />
+
+            <!-- ===== CERRAR SESIÓN (MISMO FORM / MISMA FUNCIÓN) ===== -->
+            <form asp-action="CerrarSesion" method="post">
+                @Html.AntiForgeryToken()
+                <button class="btn sp-btn" type="submit">Cerrar sesión</button>
+            </form>
+
+        </div>
+    </div>
+</div>
